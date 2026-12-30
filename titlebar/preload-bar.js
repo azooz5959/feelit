@@ -50,3 +50,26 @@ if (process.platform === 'win32') (() => {
     draw();
   });
 })();
+
+// ---- merged title bar (Mac) ----
+if (process.platform === 'darwin') (() => {
+  let state = { full: false, playing: false }, strip = null, idle = 0, hidden = false;
+  const buttons = (show) => { if (hidden === !show) return; hidden = !show; ipcRenderer.send('bar', show ? 'show' : 'hide'); };
+  const wake = () => {
+    clearTimeout(idle); buttons(true);
+    if (state.playing && !state.full) idle = setTimeout(() => buttons(false), 2500); // out of the way while a film plays
+  };
+  const draw = () => { if (strip) strip.style.display = state.full ? 'none' : 'block'; wake(); };
+  ipcRenderer.on('bar-state', (e, s) => { state = s; draw(); });
+  addEventListener('mousemove', wake, true);
+
+  addEventListener('DOMContentLoaded', () => {
+    const css = document.createElement('style');
+    // the strip along the top moves the window; clicks on the app's own controls still reach them
+    css.textContent = '#fi-drag{position:fixed;top:0;left:0;right:0;height:28px;z-index:2147483646;pointer-events:none;-webkit-app-region:drag}'
+      + 'button,a,input,select,textarea,[role=button],[contenteditable]{-webkit-app-region:no-drag}';
+    strip = document.createElement('div'); strip.id = 'fi-drag';
+    document.documentElement.append(css, strip);
+    draw();
+  });
+})();

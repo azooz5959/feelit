@@ -1,9 +1,24 @@
 'use strict';
-// Windows only: the native title bar is hidden, the page draws the three buttons, and this side moves the window.
+// The native title bar is hidden. On Windows the page draws the three buttons and this side moves the window.
+// On a Mac the system keeps its own buttons over the page and moves the window itself.
 const { ipcMain, screen } = require('electron');
+
+function onMac(win, w) {
+  let playing = false;
+  const ours = (e) => e.sender === w && !!e.senderFrame && e.senderFrame.url.startsWith('app://feelit/');
+  const tell = () => { if (!win.isDestroyed() && !w.isDestroyed()) w.send('bar-state', { full: win.isFullScreen(), playing }); };
+  const bar = (e, what) => { if (ours(e) && !win.isDestroyed() && (what === 'show' || what === 'hide')) win.setWindowButtonVisibility(what === 'show'); };
+  const watch = (e, name, a) => { if (name === 'playerMode' && ours(e) && Array.isArray(a)) { playing = !!a[0]; tell(); } };
+  ipcMain.on('bar', bar);
+  ipcMain.on('do', watch);
+  ['enter-full-screen', 'leave-full-screen'].forEach((n) => win.on(n, tell));
+  w.on('did-finish-load', () => { playing = false; tell(); });
+  win.once('closed', () => { ipcMain.removeListener('bar', bar); ipcMain.removeListener('do', watch); });
+}
 
 module.exports = (base, ui, full) => {
   const w = ui.webContents;
+  if (process.platform === 'darwin') return onMac(base, w);
   let drag = null, playing = false;
   const ours = (e) => e.sender === w && !!e.senderFrame && e.senderFrame.url.startsWith('app://feelit/');
   const tell = () => { if (!base.isDestroyed() && !ui.isDestroyed()) w.send('bar-state', { max: base.isMaximized(), full: base.isFullScreen(), playing }); };
