@@ -1,100 +1,97 @@
-<div dir="rtl">
+# feel it
 
-# تطبيق feel it
+**A movies and series app that works with your own Stremio add-ons, made in Arabic first.**
 
-**تطبيق عربي للأفلام والمسلسلات، يشتغل مع إضافات ستريميو حقتك.**
+It looks the same on your TV, phone and computer. It comes empty. Add your add-on and you're set.
 
-شكله واحد على الشاشة والجوال والكمبيوتر. يجي فاضي، تضيف إضافتك وتبدأ.
+<img src="pics/home.jpg" alt="The home page" width="100%">
 
-<img src="pics/home.jpg" alt="الرئيسية في feel it" width="100%">
+## Download
 
-## حمّل نسخة جهازك
-
-| جهازك | نسخته |
+| Your device | File |
 |---|---|
-| شاشات أندرويد وقوقل و TCL، وجوالات أندرويد | **[tv.apk](https://github.com/nolanyn/feelit/releases/latest/download/tv.apk)**<br>وافق على التثبيت من المتصفح |
-| لابتوب وكمبيوتر PC ويندوز | **[feelit-windows.exe](https://github.com/nolanyn/feelit/releases/latest/download/feelit-windows.exe)**<br>لو طلع تحذير أزرق اضغط More info ثم Run anyway |
-| ماك M1 وفوق | **[feelit-mac-arm64.dmg](https://github.com/nolanyn/feelit/releases/latest/download/feelit-mac-arm64.dmg)**<br>أول نسخة للماك، تحتاج macOS 13 وفوق |
-| ماك Intel | **[feelit-mac-intel.dmg](https://github.com/nolanyn/feelit/releases/latest/download/feelit-mac-intel.dmg)**<br>نفس اللي فوقها |
-| شاشات LG من 2016 وفوق، وشاشات webOS مثل GVC PRO | **[feelit-lg.ipk](https://github.com/nolanyn/feelit/releases/latest/download/feelit-lg.ipk)**<br>تحتاج كمبيوتر ووضع المطوّر في الشاشة |
-| شاشات سامسونج من 2017 وفوق | **[feelit-samsung.wgt](https://github.com/nolanyn/feelit/releases/latest/download/feelit-samsung.wgt)**<br>تحتاج كمبيوتر، وتوقّع الملف بنفسك |
+| Android TV, Google TV, TCL, boxes and Android phones | **[tv.apk](https://github.com/nolanyn/feelit/releases/latest/download/tv.apk)**<br>Allow installs from your browser when it asks |
+| Windows laptop or PC | **[feelit-windows.exe](https://github.com/nolanyn/feelit/releases/latest/download/feelit-windows.exe)**<br>If you get a blue warning, press More info, then Run anyway |
+| Mac, M1 and newer | **[feelit-mac-arm64.dmg](https://github.com/nolanyn/feelit/releases/latest/download/feelit-mac-arm64.dmg)**<br>First Mac version, needs macOS 13 or newer |
+| Mac, Intel | **[feelit-mac-intel.dmg](https://github.com/nolanyn/feelit/releases/latest/download/feelit-mac-intel.dmg)**<br>Same as above |
+| LG TVs from 2016, and other webOS TVs like GVC PRO | **[feelit-lg.ipk](https://github.com/nolanyn/feelit/releases/latest/download/feelit-lg.ipk)**<br>You need a computer and developer mode on the TV |
+| Samsung TVs from 2017 | **[feelit-samsung.wgt](https://github.com/nolanyn/feelit/releases/latest/download/feelit-samsung.wgt)**<br>You need a computer, and you have to sign the file yourself |
 
-الماك بيوقف التطبيق أول مرة. روح إعدادات النظام، الخصوصية والأمان، واضغط «فتح على أي حال».
+Mac blocks the app the first time. Go to System Settings, Privacy & Security, and press Open Anyway.
 
-**عندك التطبيق من قبل؟** حدّثه من داخله، من حول التطبيق ثم تحديث.
+**Already have it?** Update from inside the app.
 
-## كيف تبدأ
+## Getting started
 
-1. افتح التطبيق والصق رابط إضافتك. الرابط يكون آخره `manifest.json`
-2. اختر أي فيلم واضغط شوفه
+1. Open the app and paste your add-on link. It ends with `manifest.json`
+2. Pick a movie and press play
 
-عندك مكتبة في ستريميو أو Nuvio؟ تنقلها مرة وحدة من الإعدادات، من «انقل عفشك».
+Have a library in Stremio or Nuvio? You can bring it over once from Settings.
 
-## وش فيه
+## What it does
 
-| الميزة | وش تسوي |
+| Feature | What you get |
 |---|---|
-| **الترجمة العربية** | تطلع لحالها. ولو ما ضبطت مع الصوت تقدّمها أو تأخرها وأنت تتفرج |
-| **التقييمات** | IMDb و Letterboxd على البوستر، و Rotten Tomatoes و Metacritic وغيرهم في صفحة الفيلم |
-| **الواتش ليست** | تكتب يوزرك في Letterboxd وتطلع لك قائمتك في الرئيسية |
-| **البوسترات والصور** | تغيّر بوستر أي فيلم، وصورة أي ممثل أو مخرج |
-| **حِس فيه** | مو عارف وش تشوف؟ اختر مزاجك ونطلع لك فيلم |
-| **الملفات الشخصية** | كل واحد له مكتبته ومتابعته، ويقدر يقفلها برمز من 4 أرقام |
-| **التخطي** | المقدمة وشارة النهاية، تشغّلها من الإعدادات |
-| **تنبيه المحتوى** | أول ما يبدأ الفيلم يطلع لك وش فيه من عنف وألفاظ، ثواني ويختفي |
-| **الكتابة من الجوال** | تمسح الكود اللي على الشاشة وتكتب من جوالك بدل الريموت |
-| **الشكل** | الألوان والخطوط وترتيب الرئيسية على ذوقك |
+| **Arabic subtitles** | They show up on their own. If they're off, you can fix the timing while you watch |
+| **Ratings** | IMDb and Letterboxd on the poster, with Rotten Tomatoes, Metacritic and others on the movie page |
+| **Watchlist** | Type your Letterboxd username and your watchlist shows up on the home page |
+| **Posters and photos** | Change the poster of any movie, and the photo of any actor or director |
+| **Feel it** | Not sure what to watch? Pick a mood and it finds you a movie |
+| **Profiles** | Everyone gets their own library and history, with a 4-digit PIN if they want one |
+| **Skip** | Intros and end credits, once you turn it on in Settings |
+| **Content notes** | When a movie starts you see what's in it, like violence or language, then it goes away |
+| **Type from your phone** | Scan the code on the TV and type there instead of using the remote |
+| **Your look** | Colors, fonts and the order of the home page are up to you |
 
 <table>
 <tr>
-<td width="50%"><img src="pics/who.jpg" alt="اختيار الملف الشخصي"><br>كل واحد له ملفه</td>
-<td width="50%"><img src="pics/film.jpg" alt="صفحة الفيلم"><br>صفحة الفيلم</td>
+<td width="50%"><img src="pics/who.jpg" alt="Choosing a profile"><br>Everyone has a profile</td>
+<td width="50%"><img src="pics/film.jpg" alt="A movie page"><br>The movie page</td>
 </tr>
 <tr>
-<td><img src="pics/subtitles.jpg" alt="الترجمة وقت الفيلم"><br>الترجمة تضبطها وأنت تتفرج</td>
-<td><img src="pics/feel.jpg" alt="صفحة حِس فيه"><br>اختر مزاجك</td>
+<td><img src="pics/subtitles.jpg" alt="Subtitles while watching"><br>Subtitles you can fix as you watch</td>
+<td><img src="pics/feel.jpg" alt="Picking a mood"><br>Pick a mood</td>
 </tr>
 </table>
 
-<img src="pics/phone.jpg" alt="feel it على الجوال" width="100%">
+<img src="pics/phone.jpg" alt="feel it on a phone" width="100%">
 
-## الخصوصية
+## Privacy
 
-ما فيه حساب تسويه، وما عندنا سيرفر. مكتبتك وإعداداتك محفوظة في جهازك.
+There's no account to make and we don't run a server. Your library and settings stay on your device.
 
-التطبيق يتصل بإضافاتك، وبهالخدمات عشان يشتغل:
+The app talks to your add-ons, and to these:
 
-| عشان | يتصل بـ |
+| For | It uses |
 |---|---|
-| معلومات الأفلام والصور | TMDB و Cinemeta و Metahub و Wikipedia و Wikidata |
-| التقييمات | IMDb عن طريق Cinemeta، و Letterboxd و Trakt |
-| قائمتك في Letterboxd | Letterboxd، لو كتبت يوزرك |
-| الترجمة | إضافاتك، و SubSense |
-| تنبيه المحتوى | Tiffara، عن الفيلم اللي تشغّله بس، وتقدر تطفيه |
-| تخطي المقدمة | TheIntroDB و IntroDB، لو شغّلته |
-| صور الملفات الشخصية | Wallhaven و Steam، وقت ما تختار صورة |
-| الإعلانات | YouTube، لو فتحت إعلان الفيلم |
-| نقل المكتبة | ستريميو أو Nuvio، لو طلبته |
-| التحديث | GitHub |
+| Movie info and pictures | TMDB, Cinemeta, Metahub, Wikipedia and Wikidata |
+| Ratings | IMDb through Cinemeta, Letterboxd and Trakt |
+| Your Letterboxd watchlist | Letterboxd, if you type your username |
+| Subtitles | Your add-ons and SubSense |
+| Content notes | Tiffara, only for the movie you're playing, and you can turn it off |
+| Skipping | TheIntroDB and IntroDB, if you turn it on |
+| Profile pictures | Wallhaven and Steam, when you're choosing one |
+| Trailers | YouTube, when you open one |
+| Bringing your library over | Stremio or Nuvio, if you ask for it |
+| Updates | GitHub |
 
-في أندرويد، لو شغّلت مصدر تورنت فجهازك يتصل بأجهزة ناس ثانية ويشوفون عنوان الـ IP حقك. التطبيق يسألك قبل أول مرة.
+On Android, if you play a torrent source your device connects to other people's devices and they can see your IP address. The app asks you before the first time.
 
-## شكر
+## Credits
 
-- المشغّل: [mpv](https://mpv.io) و [FFmpeg](https://ffmpeg.org) و [Electron](https://www.electronjs.org) و [AndroidX Media3](https://github.com/androidx/media)، وقارئ الترجمة من [NuvioWeb](https://nuvio.tv)
-- أوقات المقدمة: TheIntroDB و IntroDB
-- الخطوط: خط ثمانية من شركة ثمانية، و IBM Plex و Tajawal و Cairo و Almarai وغيرها
-- الأيقونات: [Lucide](https://lucide.dev)
-- اللقطات فيها أفلام Sintel و Elephants Dream و Big Buck Bunny و Cosmos Laundromat، حقوقها لـ Blender Foundation وبرخصة CC BY، ومعها أفلام صامتة قديمة
+- Player: [mpv](https://mpv.io), [FFmpeg](https://ffmpeg.org), [Electron](https://www.electronjs.org) and [AndroidX Media3](https://github.com/androidx/media), with the subtitle reader from [NuvioWeb](https://nuvio.tv)
+- Intro times: TheIntroDB and IntroDB
+- Fonts: Thmanyah (© Thmanyah), plus IBM Plex, Tajawal, Cairo, Almarai and others
+- Icons: [Lucide](https://lucide.dev)
+- The screenshots show Sintel, Elephants Dream, Big Buck Bunny and Cosmos Laundromat, © Blender Foundation, CC BY, along with some old silent films
 
-<p dir="ltr">This product uses the TMDB API but is not endorsed or certified by TMDB.<br>feel it uses Trakt but is not endorsed or certified by Trakt.</p>
+This product uses the TMDB API but is not endorsed or certified by TMDB.
+feel it uses Trakt but is not endorsed or certified by Trakt.
 
-## الرخصة
+## License
 
-التطبيق برخصة GPL-3.0، والكود لأي أحد يطلبه. الرخص كاملة داخل التطبيق، من حول التطبيق ثم الرخص.
+GPL-3.0. The source code is available to anyone who asks. You'll find all the licenses inside the app, on the About page.
 
-التطبيق ما فيه أفلام، واللي تشوفه يجي من الإضافات اللي تحطها أنت. وما له علاقة بستريميو.
+The app has no movies in it. What you watch comes from the add-ons you add. Not affiliated with Stremio.
 
-لقيت مشكلة أو تبي شي ينضاف؟ كلمني على [X](https://x.com/9fihli).
-
-</div>
+Found a bug or want something added? Message me on [X](https://x.com/9fihli).
