@@ -86,7 +86,7 @@ On Android, if you play a torrent source your device connects to other people's 
 - Intro times: TheIntroDB and IntroDB
 - Fonts: Thmanyah (© Thmanyah), plus IBM Plex, Tajawal, Cairo, Almarai and others
 - Icons: [Lucide](https://lucide.dev)
-- The screenshots show Sintel, Tears of Steel, Elephants Dream, Big Buck Bunny and Cosmos Laundromat, © Blender Foundation, CC BY, along with some old silent films
+- The screenshots show Tears of Steel and Big Buck Bunny, © Blender Foundation, CC BY, along with some old silent films
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
 feel it uses Trakt but is not endorsed or certified by Trakt.
