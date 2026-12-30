@@ -14,10 +14,13 @@ It looks the same on your TV, phone and computer. It comes empty. Add your add-o
 | Windows laptop or PC | **[feelit-windows.exe](https://github.com/nolanyn/feelit/raw/main/feelit-windows.exe)**<br>If you get a blue warning, press More info, then Run anyway |
 | Mac, M1 and newer | **[feelit-mac-arm64.dmg](https://github.com/nolanyn/feelit/releases/latest/download/feelit-mac-arm64.dmg)**<br>First Mac version, needs macOS 13 or newer |
 | Mac, Intel | **[feelit-mac-intel.dmg](https://github.com/nolanyn/feelit/releases/latest/download/feelit-mac-intel.dmg)**<br>Same as above |
+| Linux, 64-bit | **[feelit-linux.AppImage](https://github.com/nolanyn/feelit/raw/main/feelit-linux.AppImage)**<br>Right-click the file, open Properties, let it run as a program, then open it. First Linux version, for Ubuntu 22.04, Mint 21, Debian 12, Fedora 36 or newer |
 | LG TVs from 2016, and other webOS TVs like GVC PRO | **[feelit-lg.ipk](https://github.com/nolanyn/feelit/releases/latest/download/feelit-lg.ipk)**<br>You need a computer and developer mode on the TV |
 | Samsung TVs from 2017 | **[feelit-samsung.wgt](https://github.com/nolanyn/feelit/releases/latest/download/feelit-samsung.wgt)**<br>You need a computer, and you have to sign the file yourself |
 
 Mac blocks the app the first time. Go to System Settings, Privacy & Security, and press Open Anyway.
+
+On Linux it adds itself to your apps menu, and you can remove it from there with a right-click.
 
 **Already have it?** Update from inside the app.
 
