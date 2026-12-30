@@ -1,6 +1,6 @@
-## Merged title bar (Windows)
+## Merged title bar (Windows and Mac)
 
-This fork adds an unofficial patch that merges the title bar into the app window. [How to apply it](titlebar/README.md)
+This fork adds an unofficial patch that merges the title bar into the app window. Tested on Windows; **the Mac version has not been tried on a real Mac yet**. [How to apply it](titlebar/README.md)
 
 **Before**
 
