@@ -1,3 +1,17 @@
+## Merged title bar (Windows)
+
+This fork adds an unofficial patch that merges the title bar into the app window. [How to apply it](titlebar/README.md)
+
+**Before**
+
+<img src="titlebar/before.jpg" alt="Before: the native title bar" width="100%">
+
+**After**
+
+<img src="titlebar/after.jpg" alt="After: the title bar merged into the app" width="100%">
+
+---
+
 # feel it
 
 **A movies and series app that works with your own Stremio add-ons, made in Arabic first.**
