@@ -11,7 +11,7 @@ It looks the same on your TV, phone and computer. It comes empty. Add your add-o
 | Your device | File |
 |---|---|
 | Android TV, Google TV, TCL, boxes and Android phones | **[tv.apk](https://github.com/nolanyn/feelit/releases/latest/download/tv.apk)**<br>Allow installs from your browser when it asks |
-| Windows laptop or PC | **[feelit-windows.exe](https://github.com/nolanyn/feelit/releases/latest/download/feelit-windows.exe)**<br>If you get a blue warning, press More info, then Run anyway |
+| Windows laptop or PC | **[feelit-windows.exe](https://github.com/nolanyn/feelit/raw/main/feelit-windows.exe)**<br>If you get a blue warning, press More info, then Run anyway |
 | Mac, M1 and newer | **[feelit-mac-arm64.dmg](https://github.com/nolanyn/feelit/releases/latest/download/feelit-mac-arm64.dmg)**<br>First Mac version, needs macOS 13 or newer |
 | Mac, Intel | **[feelit-mac-intel.dmg](https://github.com/nolanyn/feelit/releases/latest/download/feelit-mac-intel.dmg)**<br>Same as above |
 | LG TVs from 2016, and other webOS TVs like GVC PRO | **[feelit-lg.ipk](https://github.com/nolanyn/feelit/releases/latest/download/feelit-lg.ipk)**<br>You need a computer and developer mode on the TV |
@@ -83,7 +83,7 @@ On Android, if you play a torrent source your device connects to other people's 
 - Intro times: TheIntroDB and IntroDB
 - Fonts: Thmanyah (© Thmanyah), plus IBM Plex, Tajawal, Cairo, Almarai and others
 - Icons: [Lucide](https://lucide.dev)
-- The screenshots show Sintel, Elephants Dream, Big Buck Bunny and Cosmos Laundromat, © Blender Foundation, CC BY, along with some old silent films
+- The screenshots show Sintel, Tears of Steel, Elephants Dream, Big Buck Bunny and Cosmos Laundromat, © Blender Foundation, CC BY, along with some old silent films
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
 feel it uses Trakt but is not endorsed or certified by Trakt.
