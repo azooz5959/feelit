@@ -1,0 +1,158 @@
+name: Build merged title bar release
+
+# Runs only when started by hand. Takes the official downloads, merges the title bar, checks each build and drafts a release.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  UPSTREAM: https://github.com/nolanyn/feelit/raw/main
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    outputs:
+      version: ${{ steps.get.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            /titlebar/
+            /.github/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Download the official installer and check its fingerprint
+        id: get
+        shell: pwsh
+        run: |
+          $v = (Invoke-WebRequest "$env:UPSTREAM/version.json").Content | ConvertFrom-Json
+          Invoke-WebRequest "$env:UPSTREAM/feelit-windows.exe" -OutFile setup.exe
+          if ((Get-FileHash setup.exe).Hash.ToLower() -ne $v.windows.sha256) { throw 'fingerprint mismatch' }
+          "version=$($v.windows.v)" >> $env:GITHUB_OUTPUT
+      - name: Install into a folder and merge the title bar
+        shell: pwsh
+        run: |
+          $app = "$env:RUNNER_TEMP\app"
+          $setup = Start-Process .\setup.exe -ArgumentList '/S', "/D=$app" -PassThru
+          if (-not $setup.WaitForExit(300000)) { throw 'the installer did not finish' }
+          Get-Process 'feel it' -ErrorAction SilentlyContinue | Stop-Process -Force
+          if (-not (Test-Path "$app\feel it.exe")) { throw 'the installer did not put the app in the folder' }
+          node titlebar\apply.js $app
+          if ($LASTEXITCODE) { throw 'patch failed' }
+          # a folder without the uninstaller does not update itself over the patch
+          Remove-Item "$app\uninstall.exe", "$app\resources\app.asar.orig"
+      - name: Start the patched app and check it
+        shell: pwsh
+        run: |
+          $p = Start-Process "$env:RUNNER_TEMP\app\feel it.exe" -ArgumentList "--user-data-dir=$env:RUNNER_TEMP\profile", '--remote-debugging-port=9333' -PassThru
+          node .github\workflows\ci-check.js win
+          $code = $LASTEXITCODE
+          Get-Process 'feel it' -ErrorAction SilentlyContinue | Stop-Process -Force
+          exit $code
+      - name: Pack
+        shell: pwsh
+        run: |
+          Copy-Item .github\workflows\MODIFIED.txt "$env:RUNNER_TEMP\app\"
+          New-Item -ItemType Directory out | Out-Null
+          Compress-Archive -Path "$env:RUNNER_TEMP\app\*" -DestinationPath "out\feelit-${{ steps.get.outputs.version }}-titlebar-windows.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: out/*
+
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            /titlebar/
+            /.github/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Merge the title bar into both Mac apps
+        run: |
+          set -euo pipefail
+          curl -fsSL "$UPSTREAM/version.json" -o version.json
+          V=$(node -p "require('./version.json').mac.v")
+          mkdir out
+          for CHIP in arm64 intel; do
+            curl -fsSL "$UPSTREAM/feelit-mac-$CHIP.dmg" -o $CHIP.dmg
+            echo "$(node -p "require('./version.json').mac.$CHIP.sha256")  $CHIP.dmg" | shasum -a 256 -c
+            hdiutil attach -nobrowse -readonly -mountpoint "$PWD/disk" $CHIP.dmg
+            mkdir -p stage-$CHIP
+            ditto "disk/feel it.app" "stage-$CHIP/feel it.app"
+            hdiutil detach disk
+            node titlebar/apply.js "stage-$CHIP/feel it.app"
+            rm "stage-$CHIP/feel it.app/Contents/Resources/app.asar.orig"
+            codesign --force --sign - --preserve-metadata=entitlements "stage-$CHIP/feel it.app"
+            codesign --verify --deep --strict "stage-$CHIP/feel it.app"
+            cp .github/workflows/MODIFIED.txt stage-$CHIP/
+            ln -s /Applications stage-$CHIP/Applications
+            hdiutil create -volname "feel it" -srcfolder stage-$CHIP -format UDZO "out/feelit-$V-titlebar-mac-$CHIP.dmg"
+          done
+      - name: Start the Apple Silicon build and check it
+        run: |
+          set -euo pipefail
+          APP="$PWD/stage-arm64/feel it.app"
+          EXE=$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$APP/Contents/Info.plist")
+          "$APP/Contents/MacOS/$EXE" --user-data-dir="$RUNNER_TEMP/profile" --remote-debugging-port=9333 &
+          PID=$!
+          node .github/workflows/ci-check.js mac
+          sleep 20
+          mkdir preview
+          screencapture -x preview/after-mac.png && sips -Z 1280 preview/after-mac.png >/dev/null || echo 'no screenshot on this machine'
+          kill $PID || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: out/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: preview/*
+          if-no-files-found: ignore
+
+  release:
+    needs: [windows, mac]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            /titlebar/
+            /.github/
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: built
+      - name: Draft the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.windows.outputs.version }}
+        run: |
+          set -euo pipefail
+          (cd titlebar && zip ../feelit-titlebar-scripts.zip apply.js titlebar.js preload-bar.js README.md)
+          gh release create "v$VERSION-titlebar" --draft --target "$GITHUB_SHA" \
+            --title "feel it $VERSION - merged title bar" --notes-file .github/workflows/release-notes.md \
+            built/windows/* built/mac/* feelit-titlebar-scripts.zip
+      - name: Keep the Mac screenshot next to the other pictures
+        run: |
+          set -euo pipefail
+          [ -f built/preview/after-mac.png ] || exit 0
+          cp built/preview/after-mac.png titlebar/after-mac.png
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add titlebar/after-mac.png
+          git commit -m 'titlebar: Mac screenshot from the build'
+          git push
